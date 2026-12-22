@@ -31,3 +31,66 @@ python3 -m venv .venv
 .venv/bin/pip install --upgrade pip
 .venv/bin/pip install google-genai openpyxl markdown weasyprint
 ```
+
+## Configuration
+
+Copy config.example.json to config.json and fill in your credentials (keep config.json ignored by Git):
+
+```bash
+{
+  "gemini_api_key": "YOUR_GEMINI_API_KEY",
+  "model": "gemini-2.5-pro",
+  "prompt": "Analyze the attached files and generate a detailed report.",
+  "files": [],
+  "output_file": "outputs/{date}_report.txt",
+  "output_pdf": "outputs/{date}_report.pdf",
+  "log_level": "INFO",
+  "log_file": "logs/{date}.log",
+  "email": {
+    "enabled": false,
+    "smtp_host": "smtp.gmail.com",
+    "smtp_port": 587,
+    "email_from": "sender@example.com",
+    "email_pass": "YOUR_APP_PASSWORD",
+    "email_to": "recipient@example.com",
+    "subject": "Gemini CLI Report"
+  }
+}
+```
+
+## Usage Examples
+1. Quick spreadsheet check (no email)
+```bash
+.venv/bin/python ask_gemini.py \
+  -c config.json \
+  -f data.xlsx \
+  --log-level DEBUG \
+  "Summarize the sheets, key metrics, and any anomalies in the attached data."
+```
+
+2. Generate both .txt and .pdf reports (no email)
+```bash
+.venv/bin/python ask_gemini.py \
+  -c config.json \
+  -f data.xlsx \
+  --log-level DEBUG \
+  -o "outputs/{date}_report.txt" \
+  --output-pdf "outputs/{date}_report.pdf"
+```
+
+3. Generate report and send via SMTP with PDF attachment
+```bash
+.venv/bin/python ask_gemini.py \
+  -c config.json \
+  -f data.xlsx \
+  --log-level DEBUG \
+  -o "outputs/{date}_report.txt" \
+  --output-pdf "outputs/{date}_report.pdf" \
+  --email
+```
+
+4. Syntax check
+
+```bash
+.venv/bin/python -m py_compile ask_gemini.py
+```
