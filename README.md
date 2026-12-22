@@ -20,3 +20,14 @@ A Python CLI tool built with `google-genai` to send prompts with attached files 
     libpangoft2-1.0-0 \
     libharfbuzz0b \
     libffi-dev
+
+## Installation
+
+  ```bash
+git clone https://github.com/rbustos567/ask-gemini-report-cli.git
+cd ask-gemini-report-cli
+
+python3 -m venv .venv
+.venv/bin/pip install --upgrade pip
+.venv/bin/pip install google-genai openpyxl markdown weasyprint
+```
